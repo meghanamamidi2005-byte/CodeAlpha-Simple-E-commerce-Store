@@ -1,0 +1,28 @@
+{% load  static  %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+    
+    <div class="container">
+        <div class="card">
+
+            <div class="logo">ShopEasy</div>
+            
+            <h1>Login</h1>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit">
+                    Login
+                </button>
+            </form>
+
+        </div>
+    </div>
+    </body>
+</html>

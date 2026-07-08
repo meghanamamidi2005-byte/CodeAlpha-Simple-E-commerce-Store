@@ -1,0 +1,24 @@
+{% load static  %}
+<title>Products</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<h1 class="title">OUR PRODUCTS</h1>
+<div class="product-container">
+    {% for product in products %}
+    <div class="product-card">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <h4>₹{{ product.price }}</h4>
+        <a href="{% url 'product_detail' product.id %}" class="btn">
+            View Details
+        </a>
+        <a href="{% url 'add_to_cart' product.id %}" class="btn">
+            Add to Cart 
+        </a>
+    {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+    <p>No Image</p>
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
